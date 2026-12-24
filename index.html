@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183c2f"><title>مِداد | مكتبتي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#183c2f;--green2:#285541;--gold:#b08a48;--paper:#f5f0e5;--ink:#24352c;--muted:#7d8279;--line:#e4ddce;--white:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:11px 14px;background:var(--green);color:white}button.secondary{background:#e8e1d3;color:var(--green)}button.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}header{background:linear-gradient(135deg,#173b2e,#315b43);color:#fff;padding:22px 18px 18px;border-radius:0 0 24px 24px}header .top{display:flex;justify-content:space-between;align-items:center}h1{font-family:Georgia,serif;font-size:32px;margin:0;letter-spacing:1px}header p{margin:5px 0 0;color:#e4d6b6;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff16;border:1px solid #ffffff24;border-radius:14px;padding:10px 5px;text-align:center}.stat b{display:block;font-size:22px;color:#f2d9a2}.stat span{font-size:10px;color:#f5f0e5}.wrap{padding:14px 14px 90px;max-width:850px;margin:auto}.search{display:flex;gap:8px;margin:10px 0}.search input{flex:1}.field,input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--white);color:var(--ink);outline:none}.field:focus,input:focus,textarea:focus{border-color:var(--gold)}.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.tabs button{white-space:nowrap;background:#e8e1d3;color:var(--green);font-size:12px}.tabs button.active{background:var(--green);color:#fff}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 3px 14px #49391a0a}.panel h2{font-size:17px;margin:0 0 12px;color:var(--green)}.book{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.book:last-child{border:0}.cover{width:58px;min-width:58px;height:78px;border-radius:6px;background:linear-gradient(145deg,#234c3a,#987342);color:#f8edda;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;font-size:10px;box-shadow:3px 3px 0 #d9cbb0}.bookinfo{flex:1;min-width:0}.bookinfo b{display:block;color:var(--green);margin:2px 0 5px}.small{font-size:11px;color:var(--muted);line-height:1.7}.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.chip{font-size:10px;border-radius:30px;background:#eee8dc;color:#5e634f;padding:4px 8px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:11px;padding:7px 10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid .full{grid-column:1/-1}label{font-size:12px;color:#536257;display:block;margin-bottom:5px}textarea{min-height:90px;resize:vertical}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:25px 8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdf8f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:4}.bottom button{background:transparent;color:var(--green);font-size:10px;padding:5px}.bottom button span{display:block;font-size:19px;margin-bottom:2px}.stars{color:#b18438;letter-spacing:2px}.modal{position:fixed;inset:0;background:#14271dcc;z-index:9;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modalbox{background:var(--paper);border-radius:22px 22px 14px 14px;padding:18px;width:min(100%,650px);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead h2{margin:0;color:var(--green)}.notice{font-size:11px;color:#6d705f;background:#f0e8d8;padding:10px;border-radius:10px;line-height:1.7}.footer{text-align:center;color:#989080;font-size:10px;margin:20px 0}
+@media(min-width:650px){.modal{align-items:center}.stats{max-width:520px}.wrap{padding-top:22px}.book{padding:14px 5px}}
+</style></head>
+<body>
+<header><div class="top"><div><h1>مِداد</h1><p>من الحبر إلى الأثر · مكتبتك بين يديك</p></div><div style="font-size:27px">❧</div></div>
+<div class="stats"><div class="stat"><b id="sOwned">0</b><span>أملكها</span></div><div class="stat"><b id="sRead">0</b><span>مقروءة</span></div><div class="stat"><b id="sReading">0</b><span>أقرأها</span></div><div class="stat"><b id="sWish">0</b><span>أرغب بها</span></div></div></header>
+<main class="wrap">
+<div class="search"><input id="q" placeholder="ابحثي عن كتاب أو مؤلف أو تصنيف..."><button onclick="render()">بحث</button></div>
+<div class="tabs" id="tabs">
+<button class="active" data-tab="owned">مكتبتي</button><button data-tab="read">المقروءة</button><button data-tab="reading">قيد القراءة</button><button data-tab="wish">أرغب بشرائها</button><button data-tab="catalog">الفهرس</button><button data-tab="notes">أطروحتي</button>
+</div>
+<section id="content"></section>
+<div class="panel"><h2>إدارة البيانات</h2><div class="grid2"><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('importFile').click()">استعادة نسخة</button></div><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"><p class="small">بياناتك محفوظة محليًا على هذا الجهاز. احتفظي بنسخة احتياطية دوريًا.</p></div>
+<div class="footer">مِداد · إصدار تجريبي أولي يعمل محليًا</div>
+</main>
+<nav class="bottom"><button onclick="openAdd()"><span>＋</span>إضافة كتاب</button><button onclick="setTab('catalog')"><span>▤</span>الفهرس</button><button onclick="scanBarcode()"><span>▥</span>مسح باركود</button><button onclick="setTab('wish')"><span>♡</span>قائمة الشراء</button></nav>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">إضافة كتاب</h2><button class="secondary" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
+<script src="catalog.js"></script>
+<script>
+const KEY='midad-books-v1';let books=JSON.parse(localStorage.getItem(KEY)||'[]');let tab='owned';
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(books));stats();render()}
+function stats(){$('sOwned').textContent=books.filter(b=>b.status!=='wish').length;$('sRead').textContent=books.filter(b=>b.status==='read').length;$('sReading').textContent=books.filter(b=>b.status==='reading').length;$('sWish').textContent=books.filter(b=>b.status==='wish').length}
+function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('q').addEventListener('input',render);
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ stats();let q=$('q').value.trim().toLowerCase();let list=books.filter(b=>[b.title,b.author,b.category,b.publisher].join(' ').toLowerCase().includes(q));
+ if(tab==='owned')list=list.filter(b=>b.status!=='wish');
+ if(tab==='read')list=list.filter(b=>b.status==='read');
+ if(tab==='reading')list=list.filter(b=>b.status==='reading');
+ if(tab==='wish')list=list.filter(b=>b.status==='wish');
+ if(tab==='catalog')list=window.MIDAD_CATALOG.filter(b=>[b.title,b.author,b.category].join(' ').toLowerCase().includes(q)).slice(0,250);
+ if(tab==='notes')list=list.filter(b=>b.thesis||b.notes);
+ $('content').innerHTML='';
+ if(tab==='catalog'){$('content').innerHTML='<div class="panel"><h2>الفهرس المبدئي</h2><p class="small">مجموعة افتتاحية قابلة للبحث والإضافة إلى مكتبتك. يمكن استيراد فهارس أكبر بصيغة JSON في تحديث لاحق.</p></div>'}
+ if(!list.length){$('content').innerHTML+='<div class="panel empty">لا توجد كتب هنا بعد.<br>ابدئي بإضافة كتاب أو اختاري كتابًا من الفهرس.</div>';return}
+ let html='';list.forEach((b,i)=>{let idx=tab==='catalog'? -1:books.indexOf(b);html+=`<div class="panel book"><div class="cover">مِداد</div><div class="bookinfo"><b>${esc(b.title)}</b><div class="small">${esc(b.author||'مؤلف غير محدد')} · ${esc(b.category||'غير مصنف')}</div>${b.publisher?`<div class="small">${esc(b.publisher)}</div>`:''}${b.status==='read'?`<div class="stars">${'★'.repeat(Number(b.rating||0))}${'☆'.repeat(5-Number(b.rating||0))}</div>`:''}<div class="chips"><span class="chip">${b.status==='wish'?'قائمة الرغبات':b.status==='read'?'مقروء':b.status==='reading'?'قيد القراءة':'أملكه'}</span>${b.pages?`<span class="chip">${esc(b.pages)} صفحة</span>`:''}</div><div class="actions">${tab==='catalog'?`<button onclick="addFromCatalog(${i})">＋ أضيفيه لمكتبتي</button>`:`<button class="secondary" onclick="editBook(${idx})">تعديل</button><button class="secondary" onclick="changeStatus(${idx})">تغيير الحالة</button><button class="ghost" onclick="deleteBook(${idx})">حذف</button>`}</div></div></div>`});
+ $('content').innerHTML+=html;
+}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function openAdd(b={}){openModal(b.id?'تعديل بيانات الكتاب':'إضافة كتاب',`
+<div class="formgrid">
+<div class="full"><label>عنوان الكتاب *</label><input id="fTitle" value="${esc(b.title||'')}" placeholder="عنوان الكتاب"></div>
+<div><label>المؤلف</label><input id="fAuthor" value="${esc(b.author||'')}"></div><div><label>التصنيف</label><input id="fCat" value="${esc(b.category||'')}" placeholder="تاريخ، أدب، عقيدة..."></div>
+<div><label>دار النشر</label><input id="fPub" value="${esc(b.publisher||'')}"></div><div><label>الطبعة</label><input id="fEdition" value="${esc(b.edition||'')}"></div>
+<div><label>عدد الصفحات</label><input id="fPages" type="number" value="${esc(b.pages||'')}"></div><div><label>السعر</label><input id="fPrice" type="number" value="${esc(b.price||'')}"></div>
+<div><label>ISBN / الباركود</label><input id="fIsbn" value="${esc(b.isbn||'')}"></div><div><label>الحالة</label><select id="fStatus"><option value="owned">أملكه ولم أقرأه</option><option value="reading">قيد القراءة</option><option value="read">انتهيت منه</option><option value="wish">أرغب بشرائه</option></select></div>
+<div><label>التقييم من 5</label><select id="fRating"><option value="0">بدون تقييم</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n} نجوم</option>`).join('')}</select></div>
+<div><label>تاريخ القراءة</label><input id="fDate" type="date" value="${esc(b.date||'')}"></div>
+<div class="full"><label>أطروحتي / رأيي في الكتاب</label><textarea id="fThesis">${esc(b.thesis||'')}</textarea></div>
+<div class="full"><label>ملخص وملاحظات واقتباسات</label><textarea id="fNotes">${esc(b.notes||'')}</textarea></div>
+</div><p class="notice">تُحفظ البيانات على جهازك دون الحاجة إلى اتصال بالإنترنت.</p>
+<button style="width:100%;margin-top:10px" onclick="saveBook('${b.id||''}')">حفظ الكتاب</button>`);
+$('fStatus').value=b.status||'owned';$('fRating').value=b.rating||'0'}
+function saveBook(id){let title=$('fTitle').value.trim();if(!title){alert('اكتبي عنوان الكتاب أولًا');return}
+let obj={id:id||String(Date.now()),title,author:$('fAuthor').value,category:$('fCat').value,publisher:$('fPub').value,edition:$('fEdition').value,pages:$('fPages').value,price:$('fPrice').value,isbn:$('fIsbn').value,status:$('fStatus').value,rating:$('fRating').value,date:$('fDate').value,thesis:$('fThesis').value,notes:$('fNotes').value};
+let i=books.findIndex(x=>x.id===id);if(i>=0)books[i]=obj;else books.unshift(obj);closeModal();save()}
+function editBook(i){openAdd(books[i])}
+function addFromCatalog(i){let b=window.MIDAD_CATALOG.filter(x=>[x.title,x.author,x.category].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))[i];if(!b)return;openAdd(b)}
+function changeStatus(i){let b=books[i];let opts=[['owned','أملكه ولم أقرأه'],['reading','قيد القراءة'],['read','انتهيت منه'],['wish','أرغب بشرائه']];openModal('تغيير حالة الكتاب',opts.map(([v,l])=>`<button class="secondary" style="width:100%;margin:4px 0" onclick="books[${i}].status='${v}';closeModal();save()">${l}</button>`).join(''))}
+function deleteBook(i){if(confirm('هل تريدين حذف هذا الكتاب؟')){books.splice(i,1);save()}}
+function addFromCatalog(i){let q=$('q').value.trim().toLowerCase();let b=window.MIDAD_CATALOG.filter(x=>[x.title,x.author,x.category].join(' ').toLowerCase().includes(q))[i];if(!b)return;openAdd(b)}
+function exportData(){let blob=new Blob([JSON.stringify({app:'Midad',version:1,books},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='midad-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);let arr=Array.isArray(d)?d:d.books;if(!Array.isArray(arr))throw 0;if(confirm('سيتم استبدال قائمة الكتب الحالية. متابعة؟')){books=arr;save();alert('تم استيراد النسخة')}}catch(_){alert('ملف النسخة غير صالح')}};r.readAsText(f)}
+async function scanBarcode(){if(!('BarcodeDetector'in window)){alert('ميزة قراءة الباركود غير مدعومة في هذا المتصفح. يمكنك إدخال ISBN يدويًا أو استخدام تطبيق ماسح باركود ثم نسخه هنا.');return}
+try{let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});openModal('مسح باركود الكتاب',`<video id="cam" autoplay playsinline style="width:100%;border-radius:12px"></video><p class="small">وجّهي الكاميرا إلى باركود ISBN خلف الكتاب. ستُملأ خانة الرمز بعد قراءته.</p><button class="secondary" style="width:100%" onclick="stopCam()">إيقاف الكاميرا</button>`);let v=$('cam');v.srcObject=stream;window.camStream=stream;let detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a']});let scan=async()=>{if(!window.camStream)return;try{let codes=await detector.detect(v);if(codes.length){let code=codes[0].rawValue;stopCam();closeModal();openAdd({isbn:code});setTimeout(()=>{$('fIsbn').value=code},100);return}}catch(e){}requestAnimationFrame(scan)};v.onloadedmetadata=()=>{v.play();scan()}}catch(e){alert('تعذر فتح الكاميرا. اسمحي للمتصفح باستخدام الكاميرا ثم حاولي مجددًا.')}}
+function stopCam(){if(window.camStream){window.camStream.getTracks().forEach(t=>t.stop());window.camStream=null}}
+stats();render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
