@@ -1,6 +1,5 @@
-// انسخي هذا الملف إلى إعدادات مشروعك الخاصة وأدخلي بيانات مشروع Supabase.
-// لا تضعي service_role key هنا مطلقًا. استخدمي anon/publishable key فقط مع سياسات RLS.
+
 window.MIDAD_CLOUD_CONFIG = {
-  supabaseUrl: "YOUR_SUPABASE_PROJECT_URL",
-  supabaseAnonKey: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+  supabaseUrl: "https://rgjeqyjtclcxovjmzceh.supabase.co",
+  supabaseAnonKey: "sb_publishable_tM3JA2HBBHbIzlV-0r6gKw_UAA9R12R"
 };
