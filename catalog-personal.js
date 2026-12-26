@@ -21,6 +21,7 @@
     added.push(book);
   }
   window.MIDAD_CATALOG = catalog.concat(added);
+  window.MIDAD_PERSONAL_BOOKS = additions;
   window.MIDAD_PERSONAL_CATALOG_COUNT = added.length;
   window.MIDAD_PERSONAL_CATALOG_SOURCE_COUNT = additions.length;
 })();
