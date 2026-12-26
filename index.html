@@ -28,6 +28,7 @@ header{background:linear-gradient(135deg,#173b2e,#315b43);color:#fff;padding:22p
 <nav class="bottom"><button onclick="openAdd()"><span>＋</span>إضافة كتاب</button><button onclick="setTab('catalog')"><span>▤</span>الفهرس</button><button onclick="openSession()"><span>◷</span>جلسة قراءة</button><button onclick="setTab('wish')"><span>♡</span>قائمة الشراء</button></nav>
 <div id="modal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">إضافة كتاب</h2><button class="secondary" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
 <script src="catalog.js"></script>
+<script src="catalog-personal.js"></script>  
 <script>
 const KEY='midad-data-v2', OLD_KEY='midad-books-v1';
 function loadData(){try{let n=localStorage.getItem(KEY);if(n){let d=JSON.parse(n);return {books:Array.isArray(d.books)?d.books:[],sessions:Array.isArray(d.sessions)?d.sessions:[],actions:Array.isArray(d.actions)?d.actions:[]}}}catch(e){}try{let old=JSON.parse(localStorage.getItem(OLD_KEY)||'[]');return {books:Array.isArray(old)?old:[],sessions:[],actions:[]}}catch(e){return {books:[],sessions:[],actions:[]}}}
